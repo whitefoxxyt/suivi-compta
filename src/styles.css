@@ -1,3 +1,181 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  /* Brand */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  /* Accent */
+  --color-accent-50: #f5f3ff;
+  --color-accent-100: #ede9fe;
+  --color-accent-200: #ddd6fe;
+  --color-accent-300: #c4b5fd;
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+  --color-accent-700: #6d28d9;
+
+  /* Neutral surfaces */
+  --color-surface-0: #ffffff;
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-900: #0f172a;
+
+  /* Text */
+  --color-foreground-50: #f8fafc;
+  --color-foreground-100: #e2e8f0;
+  --color-foreground-600: #475569;
+  --color-foreground-700: #334155;
+  --color-foreground-900: #0f172a;
+
+  /* Status */
+  --color-success-50: #f0fdf4;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-warning-50: #fffbeb;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-danger-50: #fef2f2;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Manrope', 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  /* Radius */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 12px 32px rgb(15 23 42 / 0.08);
+  --shadow-elevated: 0 16px 48px rgb(15 23 42 / 0.14);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-surface-50);
+    color: var(--color-foreground-900);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, rgb(59 130 246 / 0.08), transparent 35%),
+      radial-gradient(circle at top right, rgb(139 92 246 / 0.06), transparent 30%),
+      linear-gradient(180deg, #ffffff 0%, var(--color-surface-50) 100%);
+    color: var(--color-foreground-900);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-900);
+  }
+
+  :where(button, input, textarea, select, a, summary) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(:focus-visible) {
+    outline: none;
+  }
+}
+
+@utility atom-focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0;
+}
+
+@utility atom-interactive {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 ease-[var(--ease-standard)] disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility atom-surface {
+  @apply rounded-2xl border border-surface-200 bg-surface-0 shadow-[var(--shadow-card)];
+}
+
+@utility atom-button-base {
+  @apply atom-interactive atom-focus-ring px-4 py-2 text-sm;
+}
+
+@utility atom-button-primary {
+  @apply bg-brand-600 text-white shadow-[var(--shadow-card)] hover:bg-brand-700 active:bg-brand-800;
+}
+
+@utility atom-button-secondary {
+  @apply bg-accent-600 text-white shadow-[var(--shadow-card)] hover:bg-accent-700 active:bg-accent-700;
+}
+
+@utility atom-button-outline {
+  @apply border border-surface-300 bg-surface-0 text-foreground-900 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700;
+}
+
+@utility atom-button-ghost {
+  @apply bg-transparent text-foreground-700 hover:bg-surface-100 hover:text-foreground-900;
+}
+
+@utility atom-icon-button {
+  @apply atom-interactive atom-focus-ring h-10 w-10 rounded-full border border-surface-200 bg-surface-0 text-foreground-700 shadow-[var(--shadow-card)] hover:border-brand-200 hover:text-brand-700;
+}
+
+@utility atom-input-base {
+  @apply atom-focus-ring h-11 w-full rounded-xl border border-surface-200 bg-surface-0 px-4 text-sm text-foreground-900 shadow-[var(--shadow-card)] placeholder:text-foreground-600/70;
+}
+
+@utility atom-textarea-base {
+  @apply atom-focus-ring min-h-28 w-full rounded-xl border border-surface-200 bg-surface-0 px-4 py-3 text-sm text-foreground-900 shadow-[var(--shadow-card)] placeholder:text-foreground-600/70;
+}
+
+@utility atom-label {
+  @apply text-sm font-medium text-foreground-700;
+}
+
+@utility atom-help-text {
+  @apply text-xs leading-5 text-foreground-600;
+}
+
+@utility atom-badge-base {
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide;
+}
+
+@utility atom-chip-base {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-surface-200 bg-surface-0 px-3 py-1.5 text-sm text-foreground-700 shadow-[var(--shadow-card)];
+}
+
+@utility atom-card {
+  @apply atom-surface p-6;
+}
